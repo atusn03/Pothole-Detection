@@ -1,0 +1,7 @@
+names:
+- Pothole
+nc: 1
+path: D:\Side_Project\Tuan\Báo cháy\dataset_processed
+test: test/images
+train: train/images
+val: valid/images

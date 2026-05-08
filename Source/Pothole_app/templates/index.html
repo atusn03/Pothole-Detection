@@ -1,0 +1,165 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng dụng phát hiện ổ gà - Demo </title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+        .header {
+            background-color: #0082c6;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .dashboard-container {
+            max-width: 1280px;
+            margin: 30px auto;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .video-container {
+            flex: 2;
+            min-width: 300px;
+        }
+        .video-feed {
+            width: 100%;
+            border: 3px solid #0055FF;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .stats-panel {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid #0055FF;
+        }
+        .stats-panel h2 {
+            color: #0082c6 ;
+            margin: 0 0 15px 0;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #0082c6 ;
+            padding-bottom: 5px;
+        }
+        .stats-item {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .stats-item strong {
+            color: #333;
+        }
+        .footer {
+            background-color: #0082c6;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>Ứng dụng phát hiện ổ gà - Demo </h1>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+        <!-- Video Feed -->
+        <div class="video-container">
+            <img src="{{ url_for('video_feed') }}" class="video-feed" alt="Video Feed">
+        </div>
+
+        <!-- Analysis Statistics Panel -->
+        <div class="stats-panel">
+            <h2>Analysis Statistics</h2>
+            <div class="stats-item">
+                <strong>Model:</strong> YOLOv12_SA_EVC
+            </div>
+            <div class="stats-item">
+                <strong>Status:</strong> Running
+            </div>
+            <div class="stats-item">
+                <strong>Frame Rate:</strong> Calculating...
+            </div>
+            <div class="stats-item">
+                <strong>Detections:</strong> <span id="detection-count">0</span>
+            </div>
+            <div class="stats-item">
+                <strong>Playback Speed:</strong>
+                <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+                    <input id="speed-slider" type="range" min="1" max="5" step="0.1" value="1" />
+                    <span id="speed-display">1.0x</span>
+                </div>
+            </div>
+            <div class="stats-item">
+                <strong>Confidence Threshold:</strong> 0.7
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 by Trần Thanh Tùng </p>
+    </div>
+
+    <!-- JavaScript to Update Detection Count -->
+    <script>
+        // Send new speed to server
+        function setSpeed(speed) {
+            fetch('/api/set_speed', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ speed: speed })
+            }).then(res => res.json()).then(data => {
+                console.log(data.message || data);
+            }).catch(e => console.error('Failed to set speed', e));
+        }
+
+        function updateDetectionCount() {
+            fetch('/detection_count')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('detection-count').innerText = data.detections;
+                })
+                .catch(error => console.error('Error fetching detection count:', error));
+        }
+
+        // Update detection count every second
+        setInterval(updateDetectionCount, 1000);
+
+        // Initial update
+        updateDetectionCount();
+
+        // Wire slider
+        const slider = document.getElementById('speed-slider');
+        const speedDisplay = document.getElementById('speed-display');
+        if (slider) {
+            slider.addEventListener('input', (e) => {
+                const v = parseFloat(e.target.value);
+                speedDisplay.innerText = v.toFixed(1) + 'x';
+                // send to server (no heavy debounce required for local)
+                setSpeed(v);
+            });
+        }
+    </script>
+</body>
+</html>

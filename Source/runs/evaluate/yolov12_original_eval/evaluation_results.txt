@@ -1,0 +1,18 @@
+================================================================================
+YOLOv12 ORIGINAL - POTHOLE DETECTION EVALUATION REPORT
+================================================================================
+Model Architecture: YOLOv12 (Original - No EVC, No SelfAttn)
+Classes: ['Pothole']
+
+--------------------------------------------------------------------------------
+Split: TEST
+  Precision      : 0.8113
+  Recall         : 0.7338
+  F1-score       : 0.7706
+  mAP@0.5        : 0.8064
+  mAP@0.5:0.95   : 0.5512
+  FPS            : 554.76
+  Inference (ms) : 1.80
+  Elapsed (sec)  : 9.71
+  Artifacts      : D:\Side_Project\Tuan\Báo cháy\Source\runs\detect\runs\evaluate\yolov12_original_eval_test
+================================================================================

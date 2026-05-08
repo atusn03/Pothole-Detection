@@ -1,0 +1,30 @@
+{
+  "weights": "D:\\Side_Project\\Tuan\\B\u00e1o ch\u00e1y\\Source\\model224\\runs\\detect\\runs\\pothole\\yolov12_original4\\weights\\best.pt",
+  "data": "D:\\Side_Project\\Tuan\\B\u00e1o ch\u00e1y\\dataset_processed\\data_processed.yaml",
+  "imgsz": 640,
+  "batch": 16,
+  "device": "0",
+  "classes": [
+    "Pothole"
+  ],
+  "model_type": "YOLOv12 Original",
+  "test": {
+    "precision": 0.8113442996589719,
+    "recall": 0.7338237137816558,
+    "f1": 0.770639410211948,
+    "map50": 0.806382644205354,
+    "map50_95": 0.5512347139098284,
+    "speed_ms": {
+      "preprocess": 0.18031270139364047,
+      "inference": 1.8025796208585838,
+      "postprocess": 0.4957395260703918
+    },
+    "fps": 554.7605156679247,
+    "per_class_map50_95": [
+      0.5512347139098284
+    ],
+    "split": "test",
+    "elapsed_sec": 9.71118426322937,
+    "save_dir": "D:\\Side_Project\\Tuan\\B\u00e1o ch\u00e1y\\Source\\runs\\detect\\runs\\evaluate\\yolov12_original_eval_test"
+  }
+}
